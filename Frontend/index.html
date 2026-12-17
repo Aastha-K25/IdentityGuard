@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdentityGuard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Hjemmesidens header -->
+    <header>
+        <h1>IdentityGuard</h1>
+        <p>The Stolen Identity</p>
+
+        <!-- Navigation til medarbejderportalen -->
+        <a href="http://localhost:5500/portal.html"
+           class="portal-link">
+            Medarbejderportal →
+        </a>
+    </header>
+
+    <main>
+
+        <!-- FIXED TEXT - TESTLABORATORIUM-->
+
+        <h2>Keystroke Dynamics – Testlaboratorium</h2>
+
+        <p>Skriv nedenstående sætning i dit naturlige skrivetempo.</p>
+
+        <div class="reference-box">
+            <h3>Referencetekst</h3>
+
+            <p id="referenceText">
+                En sikker digital løsning skal kunne beskytte brugerens 
+                identitet og opdage uautoriseret adgang.
+            </p>
+        </div>
+
+        <!-- Tekstfelt til Fixed Text -->
+        <textarea id="typingArea" placeholder="Skriv referenceteksten her..."
+                  spellcheck="false"
+                  autocomplete="off"></textarea>
+
+        <p id="typingStatus"></p>
+
+        <!-- Biometriske målinger -->
+        <div class="statistics">
+
+            <div class="stat-card">
+                <h3>Antal tastetryk</h3>
+                <p id="keystrokeCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Gennemsnitlig Dwell Time</h3>
+                <p id="dwellTime">0 ms</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Gennemsnitlig Flight Time</h3>
+                <p id="flightTime">0 ms</p>
+            </div>
+
+        </div>
+
+        <button id="resetButton">
+            Nulstil målinger
+        </button>
+
+
+        <!-- FIXED TEXT ENROLLMENT -->
+
+        <section class="enrollment-section">
+
+            <h2>Biometrisk registrering – Fixed Text</h2>
+
+            <p>
+                Skriv referenceteksten 10 gange i dit naturlige
+                skrivetempo for at oprette din biometriske
+                referenceprofil.
+            </p>
+
+            <p class="sample-counter">
+                Gemte skriveforsøg:
+                <strong id="sampleCount">0</strong> / 10
+            </p>
+
+            <progress id="enrollmentProgress" value="0" max="10"></progress>
+
+            <div class="button-group">
+
+                <button id="saveSampleButton" disabled>
+                    Gem skriveforsøg
+                </button>
+
+                <button id="createProfileButton" disabled>
+                    Opret referenceprofil
+                </button>
+
+            </div>
+
+            <p id="enrollmentStatus"></p>
+
+            <div id="profileResult"></div>
+
+        </section>
+
+
+        <!-- FIXED TEXT VERIFICATION -->
+
+        <section class="verification-section">
+
+            <h2>Biometrisk verificering – Fixed Text</h2>
+
+            <p>
+                Skriv referenceteksten igen for at undersøge,
+                om skrivemønsteret matcher den registrerede
+                biometriske referenceprofil.
+            </p>
+
+            <div class="threshold-container">
+
+                <label for="thresholdInput">
+                    Tærskelværdi (Threshold)
+                </label>
+
+                <input type="number"
+                       id="thresholdInput"
+                       value="2.5"
+                       min="0.1"
+                       step="0.1">
+
+                <small>
+                    En lavere tærskelværdi giver en strengere
+                    verificering.
+                </small>
+
+            </div>
+
+            <button id="verifyButton" disabled>
+                Verificer skrivemønster
+            </button>
+
+            <p id="verificationStatus"></p>
+
+            <div id="verificationResult"></div>
+
+        </section>
+
+
+        <!--  FREE TEXT ENROLLMENT-->
+
+        <section class="enrollment-section free-text-section">
+
+            <h2>Biometrisk registrering – Free Text</h2>
+
+            <p>
+                Opret en separat biometrisk referenceprofil
+                til løbende autentifikation i medarbejderportalen.
+            </p>
+
+            <!-- Instruktion til brugeren -->
+            <div class="reference-box">
+
+                <h3>Registreringsmetode</h3>
+
+                <p>
+                    Skriv frit i dit naturlige skrivetempo.
+                    Systemet registrerer automatisk et
+                    skriveforsøg for hver 30 tastetryk.
+                </p>
+
+                <p>
+                    Der kræves 10 skriveforsøg, svarende til
+                    300 registrerede tastetryk.
+                </p>
+
+                <p>
+                    Skriv kun fiktive arbejdsnoter.
+                    Indtast ikke personfølsomme oplysninger.
+                </p>
+
+            </div>
+
+            <!-- Tekstfelt til fri tekst -->
+            <textarea id="freeTypingArea"
+                      placeholder="Skriv dine fiktive arbejdsnoter her..."
+                      spellcheck="false"
+                      autocomplete="off"></textarea>
+
+            <p id="freeTypingStatus"></p>
+
+            <!-- Biometriske målinger for Free Text -->
+            <div class="statistics">
+
+                <div class="stat-card">
+                    <h3>Registrerede tastetryk</h3>
+                    <p id="freeKeystrokeCount">0 / 30</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Gennemsnitlig Dwell Time</h3>
+                    <p id="freeDwellTime">0 ms</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Gennemsnitlig Flight Time</h3>
+                    <p id="freeFlightTime">0 ms</p>
+                </div>
+
+            </div>
+
+            <!-- Fremgang for det aktuelle skriveforsøg -->
+            <p class="sample-counter">
+                Næste skriveforsøg
+            </p>
+
+            <progress id="freeMeasurementProgress"
+                      value="0"
+                      max="30"></progress>
+
+            <!-- Samlet registreringsfremgang -->
+            <p class="sample-counter">
+                Gemte skriveforsøg:
+                <strong id="freeSampleCount">0</strong> / 10
+            </p>
+
+            <progress id="freeEnrollmentProgress"
+                      value="0"
+                      max="10"></progress>
+
+            <div class="button-group">
+
+                <!-- Nulstiller registreringen -->
+                <button id="freeResetButton">
+                    Nulstil registrering
+                </button>
+
+                <!-- Opretter Free Text-referenceprofilen -->
+                <button id="freeCreateProfileButton" disabled>
+                    Opret Free Text-referenceprofil
+                </button>
+
+                <!-- Starter en ny registrering -->
+                <button id="freeNewProfileButton" disabled>
+                    Registrer ny referenceprofil
+                </button>
+
+            </div>
+
+            <!-- Status for Free Text Enrollment -->
+            <p id="freeEnrollmentStatus"></p>
+
+            <!-- Viser Free Text-referenceprofilen -->
+            <div id="freeProfileResult"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Eksisterende Fixed Text-funktionalitet -->
+    <script src="keystroke.js"></script>
+
+    <!-- Separat JavaScript til Free Text -->
+    <script src="freeText.js"></script>
+
+</body>
+
+</html>

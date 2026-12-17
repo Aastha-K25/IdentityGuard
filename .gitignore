@@ -1,0 +1,18 @@
+# Build files
+bin/
+obj/
+
+# IDE settings
+.idea/
+.vscode/
+*.user
+*.suo
+
+# macOS
+.DS_Store
+
+# Sensitive data
+biometricProfiles.json
+experiments.json
+secrets.json
+.env

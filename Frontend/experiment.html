@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IdentityGuard – Experiment Module</title>
+
+    <link rel="stylesheet" href="experiment.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="brand">
+            <h1>IdentityGuard</h1>
+            <p>The Stolen Identity</p>
+        </div>
+
+        <nav>
+            <a href="index.html">Testlaboratorium</a>
+            <a href="portal.html">Medarbejderportal</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Introduktion -->
+        <section class="page-introduction">
+
+            <span class="section-label">
+                EXPERIMENT MODULE
+            </span>
+
+            <h2>Forsøgsregistrering</h2>
+
+            <p>
+                Registrer og gennemfør biometriske forsøg
+                med legitime og uautoriserede brugere.
+            </p>
+
+            <p id="sessionStatus" class="status">
+                Kontrollerer session...
+            </p>
+
+        </section>
+
+        <!-- Vises hvis brugeren ikke er logget ind -->
+        <section id="loginRequired" class="card" hidden>
+
+            <h2>Login påkrævet</h2>
+
+            <p>
+                Du skal være logget ind i medarbejderportalen
+                for at anvende forsøgsmodulet.
+            </p>
+
+            <a href="portal.html" class="button primary">
+                Gå til medarbejderportalen
+            </a>
+
+        </section>
+
+        <!-- Forsøgsmodulet -->
+        <div id="experimentContent" hidden>
+
+            <!-- Oprettelse af forsøg -->
+            <section class="card">
+
+                <h2>Opret nyt forsøg</h2>
+
+                <p class="description">
+                    Angiv testpersonens ID og vælg,
+                    hvilken type forsøg der skal gennemføres.
+                </p>
+
+                <form id="experimentForm">
+
+                    <div class="form-group">
+
+                        <label for="participantId">
+                            Testpersonens ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="participantId"
+                            placeholder="Eksempelvis P01"
+                            maxlength="20"
+                            required
+                        >
+
+                        <small>
+                            Anvend et deltager-ID i stedet for navn.
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="experimentType">
+                            Forsøgstype
+                        </label>
+
+                        <select id="experimentType">
+
+                            <option value="legitimate">
+                                Legitim bruger
+                            </option>
+
+                            <option value="takeover">
+                                Sessionsovertagelse
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="startExperimentButton"
+                        class="button primary"
+                    >
+                        Start forsøg
+                    </button>
+
+                </form>
+
+                <p id="experimentStatus"
+                   class="status"
+                   role="status">
+                </p>
+
+            </section>
+
+            <!-- Aktivt forsøg -->
+            <section id="activeExperimentSection"
+                     class="card"
+                     hidden>
+
+                <div class="section-header">
+
+                    <h2>Aktivt forsøg</h2>
+
+                    <span id="activeExperimentBadge"
+                          class="badge active">
+                        Aktivt
+                    </span>
+
+                </div>
+
+                <div class="statistics-grid">
+
+                    <div class="statistic">
+
+                        <span>Forsøgs-ID</span>
+
+                        <strong id="activeExperimentId">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Testperson</span>
+
+                        <strong id="activeParticipantId">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Forsøgstype</span>
+
+                        <strong id="activeExperimentType">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Registrerede analyser</span>
+
+                        <strong id="measurementCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Forsøgets start</span>
+
+                        <strong id="experimentStartedAt">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Overtagelsestidspunkt</span>
+
+                        <strong id="takeoverAt">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Detektionstid</span>
+
+                        <strong id="detectionTime">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div class="statistic">
+
+                        <span>Adgangsbegrænsningstid</span>
+
+                        <strong id="restrictionTime">
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="information-box">
+
+                    <h3>Aktuel forsøgsfase</h3>
+
+                    <p id="experimentPhase">
+                        Afventer forsøgsdata.
+                    </p>
+
+                </div>
+
+                <div class="button-group">
+
+                    <a href="portal.html"
+                       class="button secondary">
+
+                        Åbn medarbejderportalen
+
+                    </a>
+
+                    <button
+                        type="button"
+                        id="registerTakeoverButton"
+                        class="button warning"
+                    >
+                        Registrer sessionsovertagelse
+                    </button>
+
+                    <button
+                        type="button"
+                        id="endExperimentButton"
+                        class="button danger"
+                    >
+                        Afslut forsøg
+                    </button>
+
+                </div>
+
+                <p id="activeExperimentStatus"
+                   class="status"
+                   role="status">
+                </p>
+
+            </section>
+
+            <!-- Tidligere forsøg -->
+            <section class="card">
+
+                <div class="section-header">
+
+                    <h2>Tidligere forsøg</h2>
+
+                    <button
+                        type="button"
+                        id="refreshExperimentsButton"
+                        class="button secondary"
+                    >
+                        Opdater oversigt
+                    </button>
+
+                </div>
+
+                <p class="description">
+                    Oversigt over gemte og gennemførte forsøg.
+                </p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Testperson</th>
+                                <th>Forsøgstype</th>
+                                <th>Dato</th>
+                                <th>Analyser</th>
+                                <th>Status</th>
+                                <th>Resultat</th>
+                                <th>Detaljer</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="experimentHistory">
+
+                            <tr>
+                                <td colspan="8">
+                                    Ingen forsøg registreret endnu.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Detaljer om et bestemt forsøg -->
+            <section id="experimentDetailsSection"
+                     class="card"
+                     hidden>
+
+                <div class="section-header">
+
+                    <h2>Forsøgsdetaljer</h2>
+
+                    <button
+                        type="button"
+                        id="closeDetailsButton"
+                        class="button secondary"
+                    >
+                        Luk detaljer
+                    </button>
+
+                </div>
+
+                <div id="experimentDetails"
+                     class="statistics-grid">
+                </div>
+
+                <h3>Biometriske analyser</h3>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Nr.</th>
+                                <th>Tidspunkt</th>
+                                <th>Faktisk bruger</th>
+                                <th>Dwell Time</th>
+                                <th>Flight Time</th>
+                                <th>Distance Score</th>
+                                <th>Tærskelværdi</th>
+                                <th>Verificering</th>
+                                <th>Sikkerhedstilstand</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="measurementHistory">
+
+                            <tr>
+                                <td colspan="9">
+                                    Ingen målinger registreret.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>
+            IdentityGuard – Keystroke Dynamics Research Prototype
+        </p>
+    </footer>
+
+    <script src="experiment.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdentityGuard - Medarbejderportal</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+
+<body>
+
+    <!-- Navigation mellem modulerne -->
+    <header>
+        <div>
+            <h1>IdentityGuard</h1>
+            <p>Secure Employee Portal</p>
+        </div>
+
+        <nav class="portal-navigation">
+
+            <a href="index.html">
+                Testlaboratorium
+            </a>
+
+            <a href="experiment.html"
+               target="_blank"
+               rel="noopener noreferrer">
+                Forsøgsmodul
+            </a>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- 1. LOGIN -->
+        <section id="loginSection" class="login-section">
+
+            <span class="eyebrow">IDENTITYGUARD SECURITY</span>
+
+            <h2>Medarbejderlogin</h2>
+
+            <p>Log ind for at få adgang til medarbejderportalen.</p>
+
+            <form id="loginForm">
+
+                <label for="username">Brugernavn</label>
+
+                <input type="text"
+                       id="username"
+                       autocomplete="username"
+                       required>
+
+                <label for="password">Adgangskode</label>
+
+                <input type="password"
+                       id="password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit" id="loginButton">
+                    Log ind
+                </button>
+
+            </form>
+
+            <p id="loginStatus" role="status"></p>
+
+        </section>
+
+
+        <!-- 2. MEDARBEJDERPORTAL -->
+        <section id="portalSection" hidden>
+
+            <div class="portal-header">
+
+                <div>
+                    <span class="eyebrow">
+                        MEDARBEJDERPORTAL
+                    </span>
+
+                    <h2>
+                        Velkommen,
+                        <span id="employeeName"></span>
+                    </h2>
+
+                    <p>Din personlige arbejdsplads.</p>
+                </div>
+
+                <button id="logoutButton"
+                        class="secondary-button">
+                    Log ud
+                </button>
+
+            </div>
+
+            <!-- Sessionsinformation -->
+            <div class="dashboard">
+
+                <div class="dashboard-card">
+
+                    <span>Sessionsstatus</span>
+
+                    <h3 id="sessionStatus" class="success">
+                        Aktiv
+                    </h3>
+
+                    <p>Autentificeret medarbejder</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <span>Bruger-ID</span>
+
+                    <h3 id="employeeId">–</h3>
+
+                    <p>Registreret medarbejder</p>
+
+                </div>
+
+                <div class="dashboard-card">
+
+                    <span>Continuous Authentication</span>
+
+                    <h3 id="securityStatus" class="warning">
+                        Afventer målinger
+                    </h3>
+
+                    <p>Biometrisk sessionsovervågning</p>
+
+                </div>
+
+            </div>
+
+            <!-- Sikkerhedsadvarsel -->
+            <div id="securityWarning"
+                 class="security-warning"
+                 role="status"
+                 hidden>
+
+                <strong>
+                    Mistænkelig aktivitet registreret
+                </strong>
+
+                <p>
+                    Dit skrivemønster afviger fra referenceprofilen.
+                    Yderligere afvigelser kan begrænse din adgang.
+                </p>
+
+            </div>
+
+
+            <!-- 3. ARBEJDSDOKUMENT -->
+            <section class="document-section">
+
+                <div class="document-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ARBEJDSDOKUMENT
+                        </span>
+
+                        <h2>Interne arbejdsnoter</h2>
+
+                    </div>
+
+                    <span class="document-badge">
+                        Testdokument
+                    </span>
+
+                </div>
+
+                <!-- Dokumentets normale visning -->
+                <div id="documentContent">
+
+                    <p>
+                        Skriv fiktive arbejdsnoter i dit naturlige tempo.
+                        Indtast ikke personfølsomme oplysninger.
+                    </p>
+
+                    <textarea
+                        id="documentArea"
+                        placeholder="Begynd at skrive dine arbejdsnoter her..."
+                        spellcheck="false"
+                        autocomplete="off"
+                        maxlength="50000"
+                        disabled
+                    ></textarea>
+
+                    <div class="document-footer">
+
+                        <span>
+                            Antal tegn:
+                            <strong id="characterCount">0</strong>
+                        </span>
+
+                        <span id="documentStatus"
+                              role="status">
+                            Afventer dokument
+                        </span>
+
+                    </div>
+
+                    <div class="document-actions">
+
+                        <button id="saveDocumentButton"
+                                disabled>
+                            Gem dokument
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Vises når sessionen er begrænset -->
+                <div id="documentLocked"
+                     class="document-locked"
+                     hidden>
+
+                    <span class="lock-icon"
+                          aria-hidden="true">
+                        🔒
+                    </span>
+
+                    <h3>
+                        Adgang til dokumentet er begrænset
+                    </h3>
+
+                    <p>
+                        Bekræft din identitet for at få adgang igen.
+                    </p>
+
+                    <button id="unlockDocumentButton">
+                        Bekræft identitet
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- 4. BIOMETRISK OVERVÅGNING -->
+            <section class="monitoring-section">
+
+                <div class="document-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SECURITY MONITORING
+                        </span>
+
+                        <h2>Biometrisk overvågning</h2>
+
+                    </div>
+
+                    <span class="monitoring-badge"
+                          id="monitoringBadge">
+                        Automatisk analyse
+                    </span>
+
+                </div>
+
+                <p>
+                    Systemet analyserer automatisk dit skrivemønster
+                    for hver 30 registrerede tastetryk.
+                </p>
+
+                <!-- Fremgang for næste analyse -->
+                <div class="monitoring-progress-header">
+
+                    <span>Næste biometriske analyse</span>
+
+                    <strong>
+                        <span id="measurementCount">0</span> / 30
+                    </strong>
+
+                </div>
+
+                <progress id="analysisProgress"
+                          value="0"
+                          max="30">
+                </progress>
+
+                <!-- Biometriske målinger -->
+                <div class="dashboard monitoring-grid">
+
+                    <div class="dashboard-card">
+
+                        <span>Dwell Time</span>
+
+                        <h3 id="liveDwell">–</h3>
+
+                        <p>
+                            Gennemsnitlig varighed af tastetryk
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <span>Flight Time</span>
+
+                        <h3 id="liveFlight">–</h3>
+
+                        <p>
+                            Gennemsnitlig tid mellem tastetryk
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <span>Distance Score</span>
+
+                        <h3 id="distanceScore">–</h3>
+
+                        <p>
+                            Afvigelse fra referenceprofilen
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <span>Tærskelværdi</span>
+
+                        <h3 id="thresholdValue">2,50</h3>
+
+                        <p>Bestemmes af backenden</p>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <span>Gennemførte analyser</span>
+
+                        <h3 id="analysisCount">0</h3>
+
+                        <p>
+                            Antal biometriske verificeringer
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-card">
+
+                        <span>Registrerede afvigelser</span>
+
+                        <h3 id="suspiciousCount">0</h3>
+
+                        <p>Analyser over tærskelværdien</p>
+
+                    </div>
+
+                    <!-- Antal afvigelser i træk -->
+                    <div class="dashboard-card">
+
+                        <span>Afvigelser i træk</span>
+
+                        <h3 id="consecutiveDeviations">0</h3>
+
+                        <p>To afvigelser udløser Restricted</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Resultat af seneste analyse -->
+                <div id="analysisResult"
+                     class="analysis-result">
+
+                    Afventer tilstrækkelige biometriske målinger.
+
+                </div>
+
+                <!-- Historik over analyser -->
+                <h3>Analysehistorik</h3>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Tidspunkt</th>
+                                <th>Dwell Time</th>
+                                <th>Flight Time</th>
+                                <th>Distance Score</th>
+                                <th>Resultat</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="analysisHistory"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <p id="portalStatus" role="status"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- 5. GENAUTENTIFIKATION -->
+    <dialog id="reauthenticationModal"
+            class="reauthentication-modal"
+            aria-labelledby="reauthenticationTitle">
+
+        <div class="modal-content">
+
+            <div class="modal-icon" aria-hidden="true">
+                🔒
+            </div>
+
+            <span class="eyebrow danger">
+                SECURITY ALERT
+            </span>
+
+            <h2 id="reauthenticationTitle">
+                Genautentifikation påkrævet
+            </h2>
+
+            <span class="restricted-badge">
+                SESSION RESTRICTED
+            </span>
+
+            <p>
+                Dit skrivemønster afviger fra din biometriske
+                referenceprofil.
+            </p>
+
+            <p>
+                Af sikkerhedsmæssige årsager er din adgang
+                midlertidigt begrænset.
+                Bekræft din identitet for at fortsætte.
+            </p>
+
+            <form id="reauthenticationForm">
+
+                <label for="reauthenticationPassword">
+                    Adgangskode
+                </label>
+
+                <input
+                    type="password"
+                    id="reauthenticationPassword"
+                    placeholder="Indtast din adgangskode"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit"
+                        id="reauthenticationButton">
+
+                    Bekræft identitet
+
+                </button>
+
+            </form>
+
+            <p id="reauthenticationStatus"
+               role="status">
+            </p>
+
+            <button id="modalLogoutButton"
+                    class="secondary-button">
+
+                Log ud
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <footer>
+        IdentityGuard - The Stolen Identity
+    </footer>
+
+    <script src="portal.js"></script>
+
+</body>
+
+</html>

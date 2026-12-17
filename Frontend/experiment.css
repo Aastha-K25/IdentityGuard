@@ -1,0 +1,494 @@
+/*  GENERELT DESIGN*/
+
+:root {
+    --background: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --primary: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+
+/* HEADER OG NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 40px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h1 {
+    color: var(--primary);
+    font-size: 28px;
+    margin: 0;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+
+/*  SIDENS INDHOLD */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 24px;
+}
+
+.page-introduction {
+    margin-bottom: 30px;
+}
+
+.page-introduction h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.page-introduction p {
+    color: var(--muted);
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/*  CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* FORMULARER */
+
+#experimentForm {
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+
+/* KNAPPER */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.button.primary {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.button.primary:hover {
+    background: #7dd3fc;
+}
+
+.button.secondary {
+    background: var(--background);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.button.secondary:hover {
+    background: #334155;
+}
+
+.button.warning {
+    background: #92400e;
+    color: #fef3c7;
+}
+
+.button.warning:hover {
+    background: #b45309;
+}
+
+.button.danger {
+    background: #991b1b;
+    color: white;
+}
+
+.button.danger:hover {
+    background: #b91c1c;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* STATISTIKKORT */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(210px, 1fr)
+    );
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.statistic {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.statistic span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.statistic strong {
+    display: block;
+    color: var(--primary);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+
+/* STATUS OG SIKKERHEDSTILSTANDE */
+
+.status {
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 22px;
+    margin: 15px 0 0;
+}
+
+.status.success {
+    color: var(--success);
+}
+
+.status.error {
+    color: var(--danger);
+}
+
+.status.warning {
+    color: var(--warning);
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Aktivt forsøg og accepteret bruger */
+
+.badge.active,
+.badge.trusted,
+.badge.accepted {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+/* Mistænkelig sikkerhedstilstand */
+
+.badge.suspicious {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+/* Begrænset session og afvist bruger */
+
+.badge.restricted,
+.badge.rejected {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* Afsluttet forsøg */
+
+.badge.completed {
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--primary);
+}
+
+/* Afbrudt forsøg */
+
+.badge.aborted,
+.badge.neutral {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--muted);
+}
+
+
+/* . INFORMATIONSBOKS */
+
+.information-box {
+    background: var(--background);
+    border-left: 4px solid var(--primary);
+    border-radius: 6px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+.information-box h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.information-box p {
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/*  10. TABELLER */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    text-align: left;
+}
+
+thead {
+    background: var(--background);
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: rgba(56, 189, 248, 0.04);
+}
+
+td .button {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/*RESPONSIVT DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .page-introduction h2 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(
+            auto-fit, minmax(150px, 1fr)
+        );
+    }
+
+    .statistic strong {
+        font-size: 18px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .button {
+        width: 100%;
+    }
+}
